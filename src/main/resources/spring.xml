@@ -1,0 +1,42 @@
+<?xml version= "1.0" encoding= "UTF-8" ?>
+
+<beans
+    xmlns="http://www.springframework.org/schema/beans"
+
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+
+    https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--Dependency (Department) Bean -->
+    <bean id="department"
+          class="com.example.spring.Department">
+        <property name="deptName" value="IT"/>
+    </bean>
+
+    <!-- Setter based Dependency Injection -->
+    <bean id="employeeSetter"
+          class="com.example.spring.Employee"
+          init-method="init"
+          destroy-method="destroy">
+
+        <!-- Setter based primitive injection -->
+        <property name="id" value="100"/>
+        <property name="name" value="Priyanka"/>
+
+        <!-- Object dependency injection -->
+        <property name="department"
+                  ref="department"/>
+    </bean>
+
+    <!-- Constructor based Dependency Injection -->
+    <bean id="employee"
+          class="com.example.spring.Employee"
+          init-method="init"
+          destroy-method="destroy">
+
+        <constructor-arg value="200"/>
+        <constructor-arg  value="Rohan"/>
+        <constructor-arg ref="department"/>
+    </bean>
+</beans>
